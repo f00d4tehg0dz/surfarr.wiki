@@ -11,7 +11,7 @@ SurfArr is configured with environment variables, set in your compose file, a `.
 | `TUNER_COUNT` | `4` | How many channels can stream at once |
 | `TZ` | `America/New_York` | Timezone for the guide and the nightly jobs |
 | `PORT` | `8888` | HTTP port for the dashboard, tuner and playlists |
-| `REMOTE_API_URL` | `https://retroarr-api.f00d.me` | Where the channel lineup comes from |
+| `REMOTE_API_URL` | `https://retroarr-api.f00d.me` | Where the channel lineup comes from. One API address, or several separated by commas to combine the public API with [your own](Self-Hosting-the-API). The first one wins when two disagree |
 | `CACHE_REFRESH_HOURS` | `24` | How often to refresh from the API |
 
 ## Content
@@ -20,6 +20,10 @@ SurfArr is configured with environment variables, set in your compose file, a `.
 |---|---|---|
 | `HOUSE_RULE_MIN_MINUTES` | | Minimum episode length in minutes, per genre. Anything not listed uses 15. The compose file ships `Cartoons=6,Kids=6,Talk TV=5` |
 | `COMMERCIALS_DIR` | `./data/commercials` | Folder of your own commercial clips. See [Commercials](Commercials) |
+| `COMMERCIALS_YAML` | | Playlist lists (file names in the plugins folder, comma separated) with commercials for every channel that has breaks on |
+| `BUMPERS_YAML` | | The same for bumpers, the short idents that open and close a break |
+| `COMMERCIAL_BREAK_SECONDS` | `150` | How long the commercials in a break run when they come from playlists |
+| `IPTV_REFRESH_HOURS` | `6` | How often IPTV playlists and guides are read again. More IPTV settings are on the [IPTV](IPTV) page |
 | `PLUGINS_DIR` | `./plugins` | Where installed plugins are stored (in Docker, on the db volume) |
 | `DB_PATH` | `./db/db.json` | SurfArr's local database file |
 
@@ -29,6 +33,7 @@ SurfArr is configured with environment variables, set in your compose file, a `.
 |---|---|---|
 | `DEVICE_ID` | *auto* | 8-hex-character HDHomeRun ID. It's generated once and saved, so only set it to pin it. Changing it makes Plex see a "new" tuner |
 | `ADVERTISE_IP` | *auto* | LAN IP announced to media servers. Set it when you use Docker bridge networking |
+| `ADVERTISE_URL` | *unset* | Full base URL announced to media servers, e.g. `https://surfarr.example.com`. Set it when SurfArr sits behind a reverse proxy; overrides `ADVERTISE_IP` |
 | `ENABLE_HDHR_DISCOVERY` | `true` | HDHomeRun discovery responder (UDP 65001) |
 | `ENABLE_SSDP` | `true` | SSDP responder (UDP 1900) |
 
