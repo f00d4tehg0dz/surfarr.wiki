@@ -22,8 +22,8 @@ The genres are Shows, Sitcoms, Cartoons, Movies, Commercials, Drama, Specials, T
 | Decade | On the air |
 |---|---|
 | 60s | Movies |
-| 70s | Sitcoms, Cartoons, Drama, Kids |
-| 80s | Sitcoms, Cartoons, Drama, Kids |
+| 70s | Movies, Sitcoms, Cartoons, Drama, Kids |
+| 80s | Movies, Sitcoms, Cartoons, Drama, Kids |
 | 90s | Shows, Sitcoms, Cartoons, Commercials, Bumpers, Kids |
 | 00s | Sitcoms, Cartoons, Drama, Kids |
 | 10s | Cartoons, Kids |
@@ -58,6 +58,8 @@ To add your own live channel, drop a JSON file in your `plugins/` folder:
 ## Where the content comes from
 
 The lineup comes from the **SurfArr API** (`REMOTE_API_URL`). SurfArr syncs it at startup and every night at 3 AM. You can also press **Sync Now** in [Settings](Dashboard#settings).
+
+Want your own channels? [Host the API yourself](Self-Hosting-the-API) and use it instead of the public one, or next to it.
 
 - **YouTube** full-episode playlists make up most channels.
 - **Internet Archive**: shows YouTube doesn't have stream straight from archive.org, mixed into the same channels. Many shows have both sources.
